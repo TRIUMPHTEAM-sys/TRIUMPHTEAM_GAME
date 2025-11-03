@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TRIUMPHTEAM SOFT</title>
+<style>
+html,body{
+  margin:0;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  font-family:"Poppins",Arial,sans-serif;
+  background:radial-gradient(circle at center,#311b92 0%,#1a103d 80%);
+  overflow:hidden;
+  user-select:none;
+  animation:bgShift 30s ease infinite;
+}
+@keyframes bgShift{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* мягкое свечение центра */
+.glow{
+  position:absolute;
+  width:650px;height:650px;
+  background:radial-gradient(circle,rgba(139,92,246,0.25) 0%,transparent 70%);
+  filter:blur(100px);
+  z-index:0;
+}
+
+/* частицы */
+.particle{
+  position:absolute;
+  width:5px;height:5px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.6);
+  box-shadow:0 0 8px rgba(255,255,255,0.8);
+  animation:float 16s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(0) scale(1);opacity:0;}
+  20%{opacity:1;}
+  80%{opacity:1;}
+  100%{transform:translateY(-160px) scale(0.4);opacity:0;}
+}
+
+/* надпись */
+.title{
+  text-align:center;
+  margin-bottom:60px;
+  line-height:1.1;
+  z-index:2;
+}
+.title span{
+  display:block;
+  font-weight:700;
+  font-size:25px;
+  letter-spacing:4px;
+  background:linear-gradient(90deg,#ffffff,#f2e3ff,#d6b9ff,#ffffff);
+  background-size:300%;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:textFlow 6s linear infinite,textGlow 3.5s ease-in-out infinite alternate;
+  text-shadow:0 0 18px rgba(255,255,255,0.6),0 0 35px rgba(192,132,252,0.9);
+}
+.title span+span{margin-top:8px;}
+@keyframes textFlow{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+@keyframes textGlow{
+  0%{filter:brightness(1);}
+  50%{filter:brightness(1.5);}
+  100%{filter:brightness(1);}
+}
+
+/* круг */
+.circle{
+  position:relative;
+  width:260px;height:260px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,rgba(157,123,249,0.9) 0%,rgba(91,33,182,0.65) 100%);
+  backdrop-filter:blur(10px);
+  box-shadow:
+    inset 0 0 60px rgba(255,255,255,0.15),
+    inset 0 0 20px rgba(255,255,255,0.05),
+    0 0 80px rgba(187,134,252,0.6),
+    0 25px 60px rgba(0,0,0,0.5);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+  animation:pulse 5s ease-in-out infinite;
+  overflow:hidden;
+}
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+  100%{transform:scale(1);}
+}
+
+/* внутренняя подсветка */
+.circle::before{
+  content:"";
+  position:absolute;
+  top:5%;left:5%;
+  right:5%;bottom:5%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,0.25),transparent 70%);
+  filter:blur(20px);
+  z-index:1;
+  pointer-events:none;
+}
+
+/* аура */
+.circle::after{
+  content:"";
+  position:absolute;
+  top:-30px;left:-30px;right:-30px;bottom:-30px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,0.25),transparent 70%);
+  animation:aura 6s ease-in-out infinite alternate;
+  filter:blur(30px);
+  z-index:0;
+}
+@keyframes aura{
+  from{opacity:0.4;transform:scale(1);}
+  to{opacity:1;transform:scale(1.1);}
+}
+
+/* число */
+#number{
+  position:relative;
+  font-size:56px;
+  font-weight:700;
+  background:linear-gradient(180deg,#fff,#e9d5ff,#c084fc);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 0 25px rgba(255,255,255,0.7);
+  transition:transform .4s,opacity .4s;
+  z-index:2;
+}
+#number.change{
+  opacity:0;
+  transform:scale(1.4) rotate(4deg);
+}
+.flash{
+  position:absolute;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,0.4),transparent 70%);
+  width:260px;height:260px;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  opacity:0;
+  pointer-events:none;
+  z-index:1;
+  animation:flashOut .6s ease-out forwards;
+}
+@keyframes flashOut{
+  0%{transform:translate(-50%,-50%) scale(0.2);opacity:0.8;}
+  100%{transform:translate(-50%,-50%) scale(1.4);opacity:0;}
+}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<script>
+for(let i=0;i<15;i++){
+  const p=document.createElement('div');
+  p.className='particle';
+  const offsetX=(Math.random()-0.5)*300;
+  const offsetY=(Math.random()-0.5)*200;
+  p.style.left=`calc(50% + ${offsetX}px)`;
+  p.style.top=`calc(50% + ${offsetY}px)`;
+  p.style.animationDelay=(Math.random()*8)+'s';
+  p.style.animationDuration=(10+Math.random()*6)+'s';
+  document.body.appendChild(p);
+}
+</script>
+
+<div class="title">
+  <span>TRIUMPHTEAM</span>
+  <span>SOFT</span>
+</div>
+
+<div class="circle" id="circle">
+  <div id="number">0.00</div>
+</div>
+
+<script>
+const circle=document.getElementById("circle");
+const numberEl=document.getElementById("number");
+let canClick=true;
+function randomNumber(){
+  if(!canClick) return;
+  canClick=false;
+  const delay=2000+Math.random()*1000; // ⏳ 2–3 сек
+  numberEl.classList.add("change");
+  const flash=document.createElement("div");
+  flash.className="flash";
+  circle.appendChild(flash);
+  setTimeout(()=>flash.remove(),600);
+  setTimeout(()=>{
+    const num=(Math.random()*49+1).toFixed(2);
+    numberEl.textContent=num;
+    numberEl.classList.remove("change");
+  },250);
+  setTimeout(()=>canClick=true,delay);
+}
+randomNumber();
+circle.addEventListener("click",randomNumber);
+</script>
+</body>
+</html>
